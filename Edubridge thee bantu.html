@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduBridge — Find Tutors & Syllabi</title>
+  <meta name="description" content="EduBridge helps learners connect with tutors and access syllabi online." />
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap)" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --panel:#111827;        /* gray-900 */
+      --muted:#94a3b8;        /* slate-400 */
+      --text:#e5e7eb;         /* gray-200 */
+      --brand:#22c55e;        /* green-500 */
+      --brand-600:#16a34a;    /* green-600 */
+      --accent:#38bdf8;       /* sky-400 */
+      --ring:#1f2937;         /* gray-800 */
+      --card:#0b1220;         /* deep */
+      --chip:#1f2937;
+      --danger:#ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius:16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: radial-gradient(1200px 800px at 70% -10%, #0b1220 0%, #0f172a 40%, #0a0f1d 100%) fixed;
+      color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 15, 29, 0.6);
+      border-bottom: 1px solid #1f2937;
+    }
+    .nav {
+      max-width: 1100px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.2px;
+    }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      display: grid; place-items: center; color:#08131a; font-weight: 900;
+      box-shadow: 0 6px 18px rgba(34,197,94,0.4);
+    }
+    .navlinks { display: flex; align-items:center; gap: 18px; }
+    .navlinks a { color: var(--text); opacity: 0.9; }
+    .navactions { display:flex; align-items:center; gap: 10px; }
+    .btn {
+      border: 1px solid var(--ring); background: #0c1426; color: var(--text);
+      padding: 10px 14px; border-radius: 12px; cursor: pointer; transition: all .2s ease; font-weight: 600;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-600) 100%);
+      color:#07130c; border: none; box-shadow: 0 8px 20px rgba(34,197,94,0.3);
+    }
+    .btn-ghost { background: transparent; border-color: #283347; }
+
+    /* Hero */
+    .hero {
+      max-width: 1100px; margin: 32px auto; padding: 24px 18px 16px;
+      display: grid; gap: 28px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px;
+    }
+    .h-card {
+      background: linear-gradient(180deg, rgba(56,189,248,0.06), rgba(34,197,94,0.04)), var(--card);
+      border: 1px solid #1e293b; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+    }
+    .h-title { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 0 0 10px; }
+    .h-sub { color: var(--muted); margin: 0 0 22px; }
+    .searchbar {
+      display: grid; grid-template-columns: 1fr 140px; gap: 10px;
+      background: #0b1220; border: 1px solid #1e293b; border-radius: 14px; padding: 8px;
+    }
+    .searchbar input, .searchbar select {
+      background: #0b1220; border: 1px solid #1f2739; color: var(--text);
+      padding: 12px 12px; border-radius: 10px; outline: none;
+    }
+    .chips { display:flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .chip {
+      background: var(--chip); color: #cbd5e1; padding: 8px 12px; border-radius: 999px; font-size: 13px; border: 1px solid #2a3449;
+      cursor: pointer; transition: .15s ease; user-select:none;
+    }
+    .chip:hover { border-color: #334155; }
+
+    .statbar {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 16px;
+    }
+    .stat {
+      background: #0b1220; border: 1px solid #1f2937; border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .stat .big { font-weight: 800; font-size: 22px; }
+    .stat .small { color: var(--muted); font-size: 12px; }
+
+    /* Sections */
+    section { max-width: 1100px; margin: 26px auto; padding: 0 18px; }
+    .section-head { display:flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .section-head h2 { margin: 0; font-size: 24px; }
+    .filters { display:flex; gap: 10px; flex-wrap: wrap; }
+    .filters select, .filters input {
+      background:#0b1220; color: var(--text); border:1px solid #1f2937; border-radius: 10px; padding: 10px 12px;
+    }
+
+    /* Cards */
+    .grid {
+      display:grid; gap: 16px;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+    .card {
+      background: #0b1220; border: 1px solid #1f2937; border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #2a3a55; }
+    .tutor {
+      display:grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center;
+    }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+      display:grid; place-items:center; font-weight: 800; color: #071019;
+    }
+    .tinfo .name { font-weight: 700; }
+    .tinfo .meta { color: var(--muted); font-size: 13px; }
+    .rating { color: #fde047; font-weight: 700; }
+
+    .syllabus {
+      display:grid; gap: 10px;
+    }
+    .tag { font-size: 12px; color: #a5b4fc; background: #11153a; padding: 4px 8px; border-radius: 999px; width: fit-content; border: 1px solid #1f2b6b; }
+    .links { display:flex; gap:10px; flex-wrap: wrap; margin-top: 8px; }
+    .link {
+      padding: 8px 12px; border-radius: 10px; background:#0c1426; border:1px solid #22314d; color:#c7d2fe; font-weight:600; display:inline-flex; gap:8px; align-items:center;
+    }
+    .link:hover { border-color:#2f4470; text-decoration: none; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.12));
+      border: 1px solid #1f2937; border-radius: var(--radius); padding: 22px; display:grid; gap: 10px;
+    }
+
+    /* Footer */
+    footer { border-top: 1px solid #1f2937; margin-top: 28px; }
+    .foot {
+      max-width: 1100px; margin: 0 auto; padding: 18px; color: var(--muted); display:flex; align-items:center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; place-items: center; z-index: 100;
+    }
+    .modal {
+      width: min(560px, 92vw); background: #0b1220; border: 1px solid #1f2937; border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+    }
+    .modal h3 { margin: 0 0 10px; }
+    .modal form { display:grid; gap: 10px; }
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal input, .modal select, .modal textarea {
+      background:#0b1220; color:var(--text); border:1px solid #253049; border-radius:10px; padding:10px 12px;
+    }
+    .modal textarea { min-height: 90px; resize: vertical; }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .statbar { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 680px){
+      .navlinks { display:none; }
+      .searchbar { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .tutor { grid-template-columns: 48px 1fr; }
+      .rating { display:none; }
+      .statbar { grid-template-columns: 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>EduBridge</div>
+      </div>
+      <nav class="navlinks">
+        <a href="#tutors">Find Tutors</a>
+        <a href="#syllabi">Syllabi</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="navactions">
+        <button class="btn btn-ghost" id="openTutorModal">Become a Tutor</button>
+        <button class="btn btn-primary" onclick="document.getElementById('searchInput').focus()">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="h-card">
+          <h1 class="h-title">Bridge the gap to quality learning.</h1>
+          <p class="h-sub">Find trusted tutors near you and access up-to-date syllabi anytime, anywhere.</p>
+
+          <div class="searchbar" role="search">
+            <input id="searchInput" aria-label="Search tutors or subjects" placeholder="Search for 'Mathematics Grade 10' or 'English tutor'">
+            <select id="regionSelect" aria-label="Region">
+              <option value="">Region</option>
+              <option>Gauteng</option>
+            </select>
+          </div>
+
+          <div class="chips" id="quickChips">
+            <div class="chip" data-q="Mathematics">Mathematics</div>
+            <div class="chip" data-q="Physical Sciences">Physical Sciences</div>
+            <div class="chip" data-q="English">English</div>
+            <div class="chip" data-q="Accounting">Accounting</div>
+            <div class="chip" data-q="Life Sciences">Life Sciences</div>
+          </div>
+
+          <div class="statbar">
+            <div class="stat">
+              <div class="big" id="statTutors">0</div>
+              <div class="small">Active Tutors</div>
+            </div>
+            <div class="stat">
+              <div class="big" id="statSyllabi">0</div>
+              <div class="small">Syllabi Available</div>
+            </div>
+            <div class="stat">
+              <div class="big">0★</div>
+              <div class="small">Avg. Tutor Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-card cta">
+          <h3 style="margin:0">Study smart with EduBridge</h3>
+          - Browse official-aligned syllabi by grade and subject.
+          - Filter tutors by subject, region, and availability.
+          - Learn online or in-person with secure messaging.
+
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+            <a class="btn" href="#syllabi">Browse Syllabi</a>
+            <a class="btn btn-primary" href="#tutors">Find a Tutor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="tutors" aria-labelledby="tutors-title">
+      <div class="section-head">
+        <h2 id="tutors-title">Find Tutors</h2>
+        <div class="filters">
+          <input id="filterSubject" placeholder="Subject e.g. Maths">
+          <select id="filterMode">
+            <option value="">Any mode</option>
+            <option value="Online">Online</option>
+            <option value="In-person">In-person</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+          <select id="filterGrade">
+            <option value="">Any grade</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+            <option>Grade 10</option>
+            <option>Grade 11</option>
+            <option>Grade 12</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="tutorGrid" role="list"></div>
+    </section>
+
+    <section id="syllabi" aria-labelledby="syllabi-title">
+      <div class="section-head">
+        <h2 id="syllabi-title">Browse Syllabi</h2>
+        <div class="filters">
+          <select id="syllabiGrade">
+            <option value="">All grades</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+            <option>Grade 10</option>
+            <option>Grade 11</option>
+            <option>Grade 12</option>
+          </select>
+          <input id="syllabiSubject" placeholder="Search subject">
+        </div>
+      </div>
+
+      <div class="grid" id="syllabiGrid"></div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="cta">
+        <h2 id="about-title" style="margin:0 0 6px">About EduBridge</h2>
+        EduBridge addresses the lack of school access by connecting learners with qualified tutors and providing curriculum-aligned syllabi online. We promote equitable learning through convenient discovery, transparent tutor profiles, and free resource access.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>© <span id="year"></span> EduBridge</div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <a href="#about">About</a>
+        <a href="#" onclick="openModal(); return false;">Become a Tutor</a>
+        <a href="#syllabi">Syllabi</a>
+        <a href="#tutors">Tutors</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tutor Signup Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true" aria-label="Tutor signup modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 6px;">
+        <h3 id="modalTitle">Become a Tutor</h3>
+        <button class="btn" onclick="closeModal()" aria-label="Close">Close</button>
+      </div>
+      <form id="tutorForm">
+        <div class="row">
+          <input name="name" placeholder="Full name" required>
+          <input name="email" type="email" placeholder="Email" required>
+        </div>
+        <div class="row">
+          <input name="subjects" placeholder="Subjects (e.g., Maths, English)" required>
+          <select name="mode" required>
+            <option value="">Mode</option>
+            <option>Online</option>
+            <option>In-person</option>
+            <option>Hybrid</option>
+          </select>
+        </div>
+        <div class="row">
+          <input name="region" placeholder="Region (e.g., Gauteng)" required>
+          <input name="rate" type="number" min="0" step="1" placeholder="Rate per hour (currency-free)">
+        </div>
+        <textarea name="bio" placeholder="Short bio (experience, approach)" required></textarea>
+        <div style="display:flex; gap:10px; justify-content:flex-end">
+          <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+        <small style="color: var(--muted)">By submitting, you agree to be contacted by learners. Do not share sensitive personal data.</small>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Data (mock). Replace links with official syllabus sources when available.
+    const tutors = [
+      { id:1, name:"Millicent K.", subjects:["Mathematics","Physical Sciences"], grades:["Grade 9","Grade 10","Grade 11","Grade 12"], mode:"Hybrid", region:"Gauteng", price:180 },
+      { id:2, name:"Sanele N.", subjects:["English"], grades:["Grade 8","Grade 9","Grade 10"], mode:"Online", region:"Western Cape", price:120 },
+      { id:3, name:"Penelope K.", subjects:["Life Science"], grades:["Grade 10","Grade 11","Grade 12"], mode:"In-person", region:"KwaZulu-Natal", price:150 },
+      { id:4, name:"Thenjiwe T.", subjects:["Life Sciences","Mathematics"], grades:["Grade 8","Grade 9","Grade 10"], mode:"Online", region:"Eastern Cape", price:100 },
+      { id:5, name:"Walter K.", subjects:["Information Technology","Mathematics"], grades:["Grade 10","Grade 11","Grade 12"], mode:"Hybrid", region:"Gauteng", price:200 },
+    ];
+
+    const syllabi = [
+      { id:101, grade:"Grade 12", subject:"Mathematics", term:"Annual", links:[
+        { label:"PDF Syllabus", url:"#"},
+        { label:"Past Papers", url:"#"},
+        { label:"Study Guide", url:"#"},
+      ]},
+      { id:102, grade:"Grade 12", subject:"Physical Sciences", term:"Annual", links:[
+        { label:"PDF Syllabus", url:"#"},
+        { label:"Labs & Practicals", url:"#"},
+      ]},
+      { id:103, grade:"Grade 10", subject:"English", term:"Annual", links:[
+        { label:"Language Guide", url:"#"},
+        { label:"Literature Setworks", url:"#"},
+      ]},
+      { id:104, grade:"Grade 11", subject:"Life Sciences", term:"Annual", links:[
+        { label:"PDF Syllabus", url:"#"},
+      ]},
+      { id:105, grade:"Grade 9", subject:"Geography", term:"Annual", links:[
+        { label:"PDF Syllabus", url:"#"},
+        { label:"Mapwork Pack", url:"#"},
+      ]},
+      { id:106, grade:"Grade 10", subject:"Accounting", term:"Annual", links:[
+        { label:"PDF Syllabus", url:"#"},
+        { label:"Exercises", url:"#"},
+      ]},
+    ];
+
+    // Utilities
+    function el(tag, attrs={}, children=[]){
+      const node = document.createElement(tag);
+      Object.entries(attrs).forEach(([k,v])=>{
+        if(k === "class") node.className = v;
+        else if(k.startsWith("on") && typeof v === "function") node.addEventListener(k.substring(2), v);
+        else if(k === "html") node.innerHTML = v;
+        else node.setAttribute(k, v);
+      });
+      (Array.isArray(children)?children:[children]).filter(Boolean).forEach(ch=>{
+        if(typeof ch === "string") node.appendChild(document.createTextNode(ch));
+        else node.appendChild(ch);
+      });
+      return node;
+    }
+
+    // Render Tutors
+    const tutorGrid = document.getElementById('tutorGrid');
+    function renderTutors(list){
+      tutorGrid.innerHTML = "";
+      if(list.length === 0){
+        tutorGrid.appendChild(el("div", {class:"card"}, [
+          el("div", {class:"tinfo"}, [
+            el("div", {class:"name"}, "No tutors match your filters."),
+            el("div", {class:"meta"}, "Try different subject, grade, or mode.")
+          ])
+        ]));
+        return;
+      }
+      list.forEach(t=>{
+        const initials = t.name.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();
+        const card = el("div", {class:"card", role:"listitem"}, [
+          el("div", {class:"tutor"}, [
+            el("div", {class:"avatar"}, initials),
+            el("div", {class:"tinfo"}, [
+              el("div", {class:"name"}, t.name),
+              el("div", {class:"meta"}, `${t.subjects.join(', ')} • ${t.grades[0]}–${t.grades[t.grades.length-1]} • ${t.region} • ${t.mode}`)
+            ]),
+            el("div", {class:"rating"}, `★ ${t.rating}`)
+          ]),
+          el("div", {style:"display:flex; justify-content: space-between; align-items:center; margin-top:10px"}, [
+            el("div", {class:"meta"}, `From ${t.price} per hour`),
+            el("div", {}, [
+              el("button", {class:"btn", onclick:()=>messageTutor(t)}, "Message"),
+              el("button", {class:"btn btn-primary", style:"margin-left:8px", onclick:()=>bookTutor(t)}, "Book")
+            ])
+          ])
+        ]);
+        tutorGrid.appendChild(card);
+      });
+    }
+
+    // Render Syllabi
+    const syllabiGrid = document.getElementById('syllabiGrid');
+    function renderSyllabi(list){
+      syllabiGrid.innerHTML = "";
+      if(list.length === 0){
+        syllabiGrid.appendChild(el("div", {class:"card"}, [
+          el("div", {class:"tinfo"}, [
+            el("div", {class:"name"}, "No syllabi found."),
+            el("div", {class:"meta"}, "Adjust your grade or subject filters.")
+          ])
+        ]));
+        return;
+      }
+      list.forEach(s=>{
+        const links = el("div", {class:"links"},
+          s.links.map(l=> el("a", {class:"link", href:l.url}, [
+            "↗", " ", l.label
+          ]))
+        );
+        const card = el("div", {class:"card syllabus"}, [
+          el("div", {class:"tag"}, s.grade),
+          el("div", {class:"name", style:"font-weight:700"}, s.subject),
+          el("div", {class:"meta", style:"color:var(--muted)"}, `${s.term} syllabus and resources`),
+          links
+        ]);
+        syllabiGrid.appendChild(card);
+      });
+    }
+
+    // Filters and Search
+    const searchInput = document.getElementById('searchInput');
+    const regionSelect = document.getElementById('regionSelect');
+    const filterSubject = document.getElementById('filterSubject');
+    const filterMode = document.getElementById('filterMode');
+    const filterGrade = document.getElementById('filterGrade');
+
+    function applyTutorFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const region = regionSelect.value;
+      const subj = filterSubject.value.trim().toLowerCase();
+      const mode = filterMode.value;
+      const grade = filterGrade.value;
+
+      const filtered = tutors.filter(t=>{
+        const qMatch = !q || t.name.toLowerCase().includes(q) || t.subjects.some(s=>s.toLowerCase().includes(q)) || t.region.toLowerCase().includes(q);
+        const regionMatch = !region || t.region === region;
+        const subjMatch = !subj || t.subjects.some(s=> s.toLowerCase().includes(subj));
+        const modeMatch = !mode || t.mode === mode;
+        const gradeMatch = !grade || t.grades.includes(grade);
+        return qMatch && regionMatch && subjMatch && modeMatch && gradeMatch;
+      });
+      renderTutors(filtered);
+    }
+
+    const syllabiGrade = document.getElementById('syllabiGrade');
+    const syllabiSubject = document.getElementById('syllabiSubject');
+    function applySyllabiFilters(){
+      const g = syllabiGrade.value;
+      const s = syllabiSubject.value.trim().toLowerCase();
+      const filtered = syllabi.filter(x=>{
+        const gMatch = !g || x.grade === g;
+        const sMatch = !s || x.subject.toLowerCase().includes(s);
+        return gMatch && sMatch;
+      });
+      renderSyllabi(filtered);
+    }
+
+    // Quick chips
+    document.getElementById('quickChips').addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip');
+      if(!chip) return;
+      searchInput.value = chip.dataset.q || '';
+      applyTutorFilters();
+      window.location.hash = '#tutors';
+    });
+
+    // Actions
+    function messageTutor(tutor){
+      alert(`Open chat with ${tutor.name}. For now this is a demo action.`);
+    }
+    function bookTutor(tutor){
+      alert(`Request booking with ${tutor.name}. In production, show calendar and confirm.`);
+    }
+
+    // Modal controls
+    const modal = document.getElementById('modalBackdrop');
+    const openTutorModalBtn = document.getElementById('openTutorModal');
+    function openModal(){ modal.style.display = 'grid'; modal.setAttribute('aria-hidden', 'false'); }
+    function closeModal(){ modal.style.display = 'none'; modal.setAttribute('aria-hidden', 'true'); }
+    openTutorModalBtn.addEventListener('click', openModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    // Handle tutor form submit
+    document.getElementById('tutorForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      // Basic sanitization
+      Object.keys(data).forEach(k=> data[k] = String(data[k]).trim());
+      // Push to mock list for demo
+      const newTutor = {
+        id: Date.now(),
+        name: data.name,
+        subjects: data.subjects.split(',').map(s=>s.trim()).filter(Boolean),
+        grades: ["Grade 7","Grade 8","Grade 9","Grade 10","Grade 11","Grade 12"],
+        mode: data.mode,
+        region: data.region,
+        rating: 5.0,
+        price: Number(data.rate || 0)
+      };
+      tutors.unshift(newTutor);
+      document.getElementById('statTutors').textContent = tutors.length;
+      closeModal();
+      renderTutors(tutors);
+      alert('Thanks! Your tutor profile was added (demo).');
+    });
+
+    // Bind filters
+    [searchInput, regionSelect, filterSubject, filterMode, filterGrade].forEach(ctrl=>{
+      ctrl.addEventListener('input', applyTutorFilters);
+      ctrl.addEventListener('change', applyTutorFilters);
+    });
+    [syllabiGrade, syllabiSubject].forEach(ctrl=>{
+      ctrl.addEventListener('input', applySyllabiFilters);
+      ctrl.addEventListener('change', applySyllabiFilters);
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderTutors(tutors);
+    renderSyllabi(syllabi);
+  </script>
+</body>
+</html>
